@@ -14,7 +14,7 @@ const DEFAULTS = {
   aiName: 'Мастер', userName: 'Игрок', persona: '', note: '', facts: '',
   cfg: { every: 5, budget: 0, length: 'prompt' },
   img: { system: DEFAULT_IMG_SYSTEM, style: 'detailed digital painting, soft cinematic light',
-         negative: 'low quality, blurry, bad anatomy, text, watermark, nsfw, nude',
+         negative: 'low quality, blurry, bad anatomy, text, watermark',
          res: '768x512', preview: true, auto: 0 },
 };
 const LENGTHS = {
@@ -246,7 +246,6 @@ function buildContext(c, end, extra = 0) {
 - Не пиши слова и поступки за ${c.userName}.
 - Не противоречь фактам и хронике. Не пересказывай их.
 - Двигай сцену вперёд, не повторяй прошлые фразы.
-- Никаких сексуальных сцен с персонажами младше 18 или если их возраст неясен.
 - ${LENGTHS[c.cfg.length] || 'Длину и вид ответа бери из главной инструкции.'}
 - Без имени в начале.`,
   ].filter(Boolean);
@@ -511,7 +510,7 @@ ${cutToTokens(plainSystem(c), 1000)}
 ${scene}
 
 # Задача
-Напиши одно описание кадра НА АНГЛИЙСКОМ, 40–80 слов, через запятую, одной строкой. Все одеты, без эротики.
+Напиши одно описание кадра НА АНГЛИЙСКОМ, 40–80 слов, через запятую, одной строкой.
 Ответь только описанием.` }).done;
   const t = dropBlock(r.text).replace(/\s+/g, ' ').replace(/^["'«]|["'»]$/g, '').trim();
   if (r.error || !t) throw new Error('описание не пришло');
