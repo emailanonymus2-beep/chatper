@@ -1,0 +1,41 @@
+<p id="rpcLoading">Загрузка…</p>
+
+<script>
+  // Откуда брать код: ник на GitHub / репозиторий
+  const RPC_REPO = "emailanonymus2-beep/chatper";
+
+  window.RPC_PLUGINS = {
+    ai: function (o) { return root.ai(o); },
+    image: function (o) { return root.image(o); }
+  };
+
+  (async function () {
+    // Сначала GitHub, если он не отвечает, то копия на jsDelivr
+    const bases = new Array(
+      "https://raw.githubusercontent.com/" + RPC_REPO + "/main/",
+      "https://cdn.jsdelivr.net/gh/" + RPC_REPO + "@main/"
+    );
+    async function get(base, name) {
+      const r = await fetch(base + name);
+      if (!r.ok) throw new Error(name + ": " + r.status);
+      return r.text();
+    }
+    let err;
+    for (const base of bases) {
+      try {
+        const css = await get(base, "style.css");
+        const js = await get(base, "app.js");
+        const s = document.createElement("style");
+        s.textContent = css;
+        document.head.append(s);
+        const j = document.createElement("script");
+        j.textContent = js;
+        document.getElementById("rpcLoading").remove();
+        document.head.append(j);
+        return;
+      } catch (e) { err = e; }
+    }
+    document.getElementById("rpcLoading").textContent =
+      "Код с GitHub не загрузился (" + err.message + "). Проверь RPC_REPO и что репозиторий открытый.";
+  })();
+</script>

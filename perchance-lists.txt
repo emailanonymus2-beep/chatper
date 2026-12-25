@@ -1,0 +1,6 @@
+ai = {import:ai-text-plugin}
+image = {import:text-to-image-plugin}
+
+$meta
+  title = RP-хроника
+  description = Ролевая игра с ИИ, который помнит прошлое
