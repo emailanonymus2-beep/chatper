@@ -2,7 +2,7 @@
 #rpc-root{
   --bg:#13212a; --side:#0f1a22; --card:#1c2e39; --line:#2c424f; --text:#e7eef0; --dim:#9db1ba;
   --act:#ff9068; --act-text:#2b1007; --log:#8fcfb9; --mine:#253d49; --bad:#ff8f8f;
-  --ui:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --story:Charter,"Iowan Old Style",Georgia,"PT Serif",serif;
+  --ui:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; --story:var(--ui);
   position:fixed; inset:0; display:grid; grid-template-columns:250px minmax(0,1fr); text-align:left;
   background:var(--bg); color:var(--text); font:15px/1.45 var(--ui); color-scheme:dark; z-index:10;
 }
